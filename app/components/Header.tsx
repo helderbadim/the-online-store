@@ -1,0 +1,120 @@
+import {useEffect, useState} from "react";
+import { Link } from "react-router";
+
+
+//Função para contar items do carrinho
+function getCartCount(): number {
+    try {
+        const raw = localStorage.getItem("cart"); //tenta ir buscar dados do cart ao localStorage (retorna uma string JSON se existir, caso contrário retorna null)
+        if (!raw) return 0; //se null ou "" retorna 0
+        const arr = JSON.parse(raw) as Array<{ quantity?: number }>; //converte a string JSON num array com a propriedade quantity opcional
+        return arr.reduce((sum, it) => sum + (it.quantity ?? 1), 0); //metodo array.reduce(callback (função chamada para cada elemento do arr), valorInicial)
+    } catch {
+        return 0; //caso o try dê erro devolve zero
+    }
+}
+
+
+
+export default function Header() { //queremos export desta função
+    const [open, setOpen] = useState(false);
+    const [count, setCount] = useState(0);
+    const navItems = ["Home", "Shop", "About", "Contact", "Blog"];
+
+    useEffect(() => { //garante que quando o componente é montado este bloco de código corre apenas uma vez
+        // inicializa a contagem do carrinho
+        setCount(getCartCount());
+
+        // função para atualizar o carrinho
+        const refresh = () => setCount(getCartCount());
+
+        //eventos chamados no objecto global e podemos disparar noutras paginas
+        window.addEventListener("cart:updated", refresh); //ex: ao clicar em adicionar ao carrinho
+        window.addEventListener("storage", refresh); // é disparado quando o localStorage muda noutro separador do browser
+
+        return () => {//elimina os eventos do objeto global se o componente deixar de existir
+            window.removeEventListener("cart:updated", refresh);
+            window.removeEventListener("storage", refresh);
+        };
+    }, []);//empty array porque o useEffect só deve correr uma vez
+
+    return (
+        <>
+            <header className="header">
+                <div className="header__title">
+                    <h2>
+                        <Link to="/">The Online Store</Link>
+                    </h2>
+                </div>
+
+                <nav className="header__nav">
+                    <ul className="header__nav__list">
+                        {navItems.map((t, i) => (
+                            <li key={i} className="header__nav__list__item">
+                                <Link to="/" onClick={() => setOpen(false)}>
+                                    {t}
+                                </Link>
+                                <span className="header__nav__list__span"></span>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+
+                <div className="header__icons">
+                    <ul className="header__icons__list">
+                        <li className="header__icons__list__item">
+                            <img src="/icons/search.png" alt="Search" />
+                        </li>
+                        <li className="header__icons__list__item">
+                            <img src="/icons/user.png" alt="User" />
+                        </li>
+                        <li className="header__icons__list__item header__cart">
+                            <Link to="/cart" aria-label="Open cart">
+                                <img src="/icons/cart.png" alt="" />
+                                {count > 0 && <span className="header__cart__badge">{count}</span>}
+                            </Link>
+                        </li>
+                    </ul>
+                    <img
+                        className="header__icons__hamburger"
+                        src="/icons/hamburger.png"
+                        alt="Menu"
+                        onClick={() => setOpen(true)}
+                    />
+                </div>
+            </header>
+
+            <div className={`header__menu ${open ? "active" : ""}`}>
+                <div className="header__menu__close-button">
+                    <img src="/icons/close.png" alt="Close" onClick={() => setOpen(false)} />
+                </div>
+                <ul className="header__menu__list">
+                    {navItems.map((t, i) => (
+                        <li key={i} className="header__menu__list__item">
+                            <Link to="/" onClick={() => setOpen(false)}>
+                                {t}
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+                <div className="header__menu__icons">
+                    <ul className="header__menu__icons__list">
+                        <li className="header__menu__icons__list__item">
+                            <img src="/icons/search.png" alt="Search" />
+                        </li>
+                        <li className="header__menu__icons__list__item">
+                            <img src="/icons/user.png" alt="User" />
+                        </li>
+                        <li className="header__menu__icons__list__item">
+                            <Link to="/cart" onClick={() => setOpen(false)}>
+                                <img src="/icons/cart.png" alt="Cart" />
+                            </Link>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr className="divider" />
+        </>
+    );
+}
