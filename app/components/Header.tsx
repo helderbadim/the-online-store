@@ -38,21 +38,23 @@ export default function Header() { //queremos export desta função
         };
     }, []);//empty array porque o useEffect só deve correr uma vez
 
+    // @ts-ignore
+    // @ts-ignore
     return (
         <>
-            <header className="header">
+            <header className="header">  {/* Em React usamos className em vez de class porque "class" é palavra reservada em JavaScrip */}
                 <div className="header__title">
                     <h2>
-                        <Link to="/">The Online Store</Link>
+                        <Link to="/">The Online Store</Link>  {/* Link vem do react router e usamos para que a página inteira não seja recarregada*/}
                     </h2>
                 </div>
 
                 <nav className="header__nav">
                     <ul className="header__nav__list">
-                        {navItems.map((t, i) => (
+                        {navItems.map((t, i) => ( //array naItems definido em cima || Para cada item do array, o .map() devolve um <li>
                             <li key={i} className="header__nav__list__item">
-                                <Link to="/" onClick={() => setOpen(false)}>
-                                    {t}
+                                <Link to="/" onClick={() => setOpen(false)}> {/* todos os links vão parar à página inicial e clicar num elemento da lista fecha o menu mobile */}
+                                    {t} ]{/* imprime o elemento t */}
                                 </Link>
                                 <span className="header__nav__list__span"></span>
                             </li>
@@ -71,27 +73,22 @@ export default function Header() { //queremos export desta função
                         <li className="header__icons__list__item header__cart">
                             <Link to="/cart" aria-label="Open cart">
                                 <img src="/icons/cart.png" alt="" />
-                                {count > 0 && <span className="header__cart__badge">{count}</span>}
+                                {count > 0 && <span className="header__cart__badge">{count}</span>} {/* só renderiza o span se o count for maior que 0 || poderiamos utilizar o if mas teria que ser fora do return ||  em alternativa também podemos usar o operador ternario - {count > 0 ? <span className="header__cart__badge">{count}</span> : null}  */}
                             </Link>
                         </li>
                     </ul>
-                    <img
-                        className="header__icons__hamburger"
-                        src="/icons/hamburger.png"
-                        alt="Menu"
-                        onClick={() => setOpen(true)}
-                    />
+
                 </div>
             </header>
 
-            <div className={`header__menu ${open ? "active" : ""}`}>
+            <div className={`header__menu ${open ? "active" : ""}`}> {/* se o valor da variável open for true, o header ganha a classe active e o menu mobile abre */}
                 <div className="header__menu__close-button">
-                    <img src="/icons/close.png" alt="Close" onClick={() => setOpen(false)} />
+                    <img src="/icons/close.png" alt="Close" onClick={() => setOpen(false)} /> {/* se clicarmos no botão fechar o valor da variável open passa a false */}
                 </div>
                 <ul className="header__menu__list">
-                    {navItems.map((t, i) => (
+                    {navItems.map((t, i) => ( //lista igual à navbar de cima, mas com uma classe diferente
                         <li key={i} className="header__menu__list__item">
-                            <Link to="/" onClick={() => setOpen(false)}>
+                            <Link to="/" onClick={() => setOpen(false)}> {/* caso cliquemos num link o menu mobile fecha (open = false)   */}
                                 {t}
                             </Link>
                         </li>

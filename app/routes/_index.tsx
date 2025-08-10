@@ -237,9 +237,9 @@ function buildQS(params: URLSearchParams, patch: Record<string, any>) {
 function buildQSArray(params: URLSearchParams, patch: Record<string, any>) {
     const q = new URLSearchParams(params);
     Object.entries(patch).forEach(([k, v]) => {
-        q.delete(k); // limpar a chave
+        q.delete(k);
         if (Array.isArray(v)) {
-            v.forEach((val) => q.append(k, String(val))); // múltiplos ?category=
+            v.forEach((val) => q.append(k, String(val)));
         } else if (v !== null && v !== undefined && v !== "") {
             q.set(k, String(v));
         }
