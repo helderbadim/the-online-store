@@ -457,7 +457,7 @@ body {
 }
 
 .main-product__image img {
-    width: 80%;
+    width: 70%;
     height: auto;
     object-fit: cover;
     object-position: center;
@@ -1036,6 +1036,9 @@ body {
 @media (max-width: 1000px) {
     .catdd {
         display: inline-block;
+    }
+    .header__menu {
+        display: flex;
     }
 }
 

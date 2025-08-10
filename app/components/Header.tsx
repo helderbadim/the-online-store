@@ -54,7 +54,7 @@ export default function Header() { //queremos export desta função
                         {navItems.map((t, i) => ( //array naItems definido em cima || Para cada item do array, o .map() devolve um <li>
                             <li key={i} className="header__nav__list__item">
                                 <Link to="/" onClick={() => setOpen(false)}> {/* todos os links vão parar à página inicial e clicar num elemento da lista fecha o menu mobile */}
-                                    {t} ]{/* imprime o elemento t */}
+                                    {t}{/* imprime o elemento t */}
                                 </Link>
                                 <span className="header__nav__list__span"></span>
                             </li>
@@ -65,19 +65,25 @@ export default function Header() { //queremos export desta função
                 <div className="header__icons">
                     <ul className="header__icons__list">
                         <li className="header__icons__list__item">
-                            <img src="/icons/search.png" alt="Search" />
+                            <img src="/icons/search.png" alt="Search"/>
                         </li>
                         <li className="header__icons__list__item">
-                            <img src="/icons/user.png" alt="User" />
+                            <img src="/icons/user.png" alt="User"/>
                         </li>
                         <li className="header__icons__list__item header__cart">
                             <Link to="/cart" aria-label="Open cart">
-                                <img src="/icons/cart.png" alt="" />
-                                {count > 0 && <span className="header__cart__badge">{count}</span>} {/* só renderiza o span se o count for maior que 0 || poderiamos utilizar o if mas teria que ser fora do return ||  em alternativa também podemos usar o operador ternario - {count > 0 ? <span className="header__cart__badge">{count}</span> : null}  */}
+                                <img src="/icons/cart.png" alt=""/>
+                                {count > 0 && <span
+                                    className="header__cart__badge">{count}</span>} {/* só renderiza o span se o count for maior que 0 || poderiamos utilizar o if mas teria que ser fora do return ||  em alternativa também podemos usar o operador ternario - {count > 0 ? <span className="header__cart__badge">{count}</span> : null}  */}
                             </Link>
                         </li>
                     </ul>
-
+                    <img
+                        className="header__icons__hamburger"
+                        src="/icons/hamburger.png"
+                        alt="Menu"
+                        onClick={() => setOpen(true)}
+                    />
                 </div>
             </header>
 
