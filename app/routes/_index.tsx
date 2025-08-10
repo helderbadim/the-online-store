@@ -1,5 +1,4 @@
 import type { LoaderFunctionArgs } from "@remix-run/node";
-import { json } from "@remix-run/node";
 import { useLoaderData, Link, useSearchParams, useNavigate } from "react-router";
 import CategoryDropdown from "~/components/CategoryDropdown";
 import Header from "~/components/Header";
@@ -89,7 +88,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
     const start = (page - 1) * limit;
     const pageProducts = useClientPaging ? products.slice(start, start + limit) : products;
 
-    return json({
+    return Response.json({
         products: pageProducts,
         total,
         page,
