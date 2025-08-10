@@ -1,7 +1,7 @@
 import type { LoaderFunctionArgs } from "@remix-run/node";
 import { json } from "@remix-run/node";
 import { useLoaderData, Link, useSearchParams, useNavigate } from "react-router";
-
+import CategoryDropdown from "~/components/CategoryDropdown";
 import Header from "~/components/Header";
 
 type Product = {
@@ -23,7 +23,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
     const limit = Number(url.searchParams.get("limit") ?? 9);
     const sort = url.searchParams.get("sort");
 
-    // categorias dinâmicas (mantém o teu código como já tinhas)
+
     let allCategories: string[] = [];
     try {
         const catsRes = await fetch("https://dummyjson.com/products/categories");
@@ -43,7 +43,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
     let total = 0;
 
     if (categories.length > 0) {
-        // multi-categorias → já fazes client-side paging
+
         const results = await Promise.all(
             categories.map(async (c) => {
                 const r = await fetch(`https://dummyjson.com/products/category/${encodeURIComponent(c)}?limit=100&skip=0`);
@@ -56,9 +56,6 @@ export async function loader({ request }: LoaderFunctionArgs) {
         products = Array.from(map.values());
         total = products.length;
     } else {
-        // SEM categorias:
-        // - se houver sort → buscar TUDO (até 100) e paginar no cliente
-        // - se não houver sort → podes continuar a usar paginação server-side
         if (sort) {
             const res = await fetch(`https://dummyjson.com/products?limit=100&skip=0`);
             if (!res.ok) throw new Response("Failed to fetch products", { status: 500 });
@@ -75,7 +72,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
         }
     }
 
-    // ordenar no cliente (se houver sort)
+
     if (sort) {
         const desc = sort.startsWith("-");
         const key = desc ? sort.slice(1) : sort;
@@ -87,9 +84,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
         });
     }
 
-    // usar paginação no cliente quando:
-    // - há multi-categorias OU
-    // - há sort (porque nesse caso buscámos a lista toda)
+
     const useClientPaging = categories.length > 0 || !!sort;
     const start = (page - 1) * limit;
     const pageProducts = useClientPaging ? products.slice(start, start + limit) : products;
@@ -121,9 +116,18 @@ export default function Index() {
                 <div className="main__content">
                     <div className="main__content__filters">
                         <div className="main__content__filters__header">
-                            <div>
+                            <div className="filters__left">
+                                <CategoryDropdown
+                                    all={allCategories}
+                                    selected={categories}
+                                    onChange={(next) => {
+                                        navigate(`/?${buildQSArray(params, { category: next, page: 1 })}`);
+                                    }}
+                                    label="Categories"
+                                />
+
                                 <select
-                                    className="main__content__filters__header__categories__button"
+                                    className="sortby__select"
                                     value={sort ?? ""}
                                     onChange={(e) => {
                                         const newSort = e.target.value || null;
@@ -137,8 +141,12 @@ export default function Index() {
                                     <option value="-title">Title: Z-A</option>
                                 </select>
                             </div>
-                            <p>{`Showing ${(page - 1) * limit + 1}-${Math.min(page * limit, total)} of ${total}`}</p>
+
+                            <p className="filters__count">
+                                {`Showing ${(page - 1) * limit + 1}-${Math.min(page * limit, total)} of ${total}`}
+                            </p>
                         </div>
+
                     </div>
 
                     <div className="main__content__product-grid">

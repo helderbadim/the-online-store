@@ -748,6 +748,119 @@ body {
 }
 
 
+/* Dropdown de categorias */
+.catdd {
+    position: relative;
+    display: inline-block;
+}
+
+.catdd__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px 8px 16px;
+    height: 36px;
+    border: 1px solid #1f3044;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: Inter, sans-serif;
+    font-size: 15px;
+}
+
+.catdd__menu {
+    position: absolute; top: calc(100% + 4px); left: 0; z-index: 20;
+    background: #fff; border: 1px solid #ddd; border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0,0,0,.1);
+    max-height: 50vh; overflow-y: auto; padding: 8px;
+    min-width: 200px;
+}
+
+.catdd__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.catdd__item {
+    padding: 4px 0;
+}
+
+.catdd__option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-transform: capitalize;
+}
+
+.catdd__footer {
+    display: flex;
+    justify-content: space-between;
+    gap: .5rem;
+    padding-top: .5rem;
+}
+
+.catdd__clear, .catdd__close {
+    border: 1px solid #ddd;
+    background: #f8f8f8;
+    padding: .4rem .6rem;
+    border-radius: .4rem;
+    cursor: pointer;
+}
+
+.catdd {
+    display: none;
+    font-family: Inter, sans-serif;
+}
+
+.sortby__select {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px 8px 16px;
+    height: 36px;
+    border: 1px solid #1f3044;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 15px;
+    line-height: 20px;
+    width: 110px;
+}
+
+.filters__left {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* espaço entre botões */
+}
+
+/* Sort by igual ao botão Categories mas mais estreito */
+.sortby__select {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px 8px 16px;
+    height: 36px;
+    border: 1px solid #1f3044;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 15px;
+    line-height: 20px;
+    width: 110px;
+}
+
+/* Número de resultados sempre à direita */
+.filters__count {
+    margin-left: auto; /* empurra para a direita */
+}
+
+
+
 /*-------------------------*/
 
 /* Media Queries*/
@@ -803,6 +916,17 @@ body {
     }
 
 
+}
+
+
+@media (max-width: 675px) {
+    .main__content__filters__header{
+        justify-content: space-around;
+    }
+
+    .main__content__filters__header p{
+        display: none;
+    }
 }
 
 @media (min-width: 576px) and (max-width: 767px) {
@@ -910,6 +1034,11 @@ body {
     }
 }
 
+@media (max-width: 1000px) {
+    .catdd {
+        display: inline-block;
+    }
+}
 
 @media (min-width: 576px) and (max-width: 1100px) {
     .main__pagination__list {

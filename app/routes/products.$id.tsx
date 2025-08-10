@@ -40,7 +40,6 @@ export default function ProductDetail() {
         }
 
         localStorage.setItem("cart", JSON.stringify(cart));
-        // Notificar o Header (e outras tabs via 'storage' listener)
         window.dispatchEvent(new CustomEvent("cart:updated"));
     }
 

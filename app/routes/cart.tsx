@@ -4,7 +4,6 @@ import Header from "~/components/Header";
 type CartItem = { id:number; title:string; price:number; thumbnail:string; quantity:number };
 
 export default function CartPage() {
-    // Inicializa logo a partir do localStorage (sem pisar com [])
     const [cart, setCart] = useState<CartItem[]>(() => {
         try {
             const s = localStorage.getItem("cart");
@@ -14,7 +13,7 @@ export default function CartPage() {
         }
     });
 
-    // Sempre que o carrinho muda, persiste e notifica o Header
+
     useEffect(() => {
         localStorage.setItem("cart", JSON.stringify(cart));
         window.dispatchEvent(new CustomEvent("cart:updated"));
